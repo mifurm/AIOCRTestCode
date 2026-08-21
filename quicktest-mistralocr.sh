@@ -1,10 +1,11 @@
-# provider your own API Key for model
-export AZURE_API_KEY="<YOUR_AZURE_API_KEY>"
+# Uses the Azure CLI identity that has Cognitive Services User on the Foundry resource.
+AZURE_ACCESS_TOKEN="$(az account get-access-token --resource https://cognitiveservices.azure.com --query accessToken -o tsv)"
+AZURE_MISTRAL_OCR_ENDPOINT="${AZURE_MISTRAL_OCR_ENDPOINT:-https://aifoundry-wp-gps-dev-001.services.ai.azure.com/providers/mistral/azure/ocr}"
 
 # quick test to check if the model has been deployed successfully
-curl -X POST "https://aifoundry-wp-gps-dev-001.services.ai.azure.com/providers/mistral/azure/ocr" \
+curl -X POST "$AZURE_MISTRAL_OCR_ENDPOINT" \
   -H "Content-Type: application/json" \
-  -H "Authorization: Bearer $AZURE_API_KEY" \
+  -H "Authorization: Bearer $AZURE_ACCESS_TOKEN" \
   -d '{
       "model": "mistral-ocr-4-0",
       "document": {

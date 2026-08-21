@@ -187,21 +187,36 @@ identity when deployed in Azure.
 
 ## Bash example
 
-`mistralocr.sh` shows the underlying HTTP request. Replace its endpoint,
-credential, and base64 document content before using it. The recommended path
-is the Python client because it obtains a short-lived token through Azure
-Identity and handles file encoding and response files for you.
+`quicktest-mistralocr.sh` shows the underlying HTTP request with an embedded
+base64 sample PDF. It obtains a short-lived Bearer token from the active Azure
+CLI login, so run `az login` first. It does not require or accept an Azure API
+key.
 
-If a credential has ever been committed to or shared from `mistralocr.sh`,
-revoke or rotate it in Azure and remove it from the file and Git history.
+Run it with the development endpoint from the script:
+
+```bash
+./quicktest-mistralocr.sh
+```
+
+For another Foundry resource, provide the same endpoint variable used by the
+Python client:
+
+```bash
+AZURE_MISTRAL_OCR_ENDPOINT="https://<resource>.services.ai.azure.com/providers/mistral/azure/ocr" \
+   ./quicktest-mistralocr.sh
+```
+
+The quick test prints the raw JSON response to standard output. Its model name
+and sample document are embedded in the request. Use the Python client to OCR a
+PDF file, save response files, and open the HTML viewer.
 
 ## Repository layout
 
 ```text
 mistralocr-pdf.py   Python OCR client and HTML viewer
-mistralocr.sh       Raw Bash/curl request example
+quicktest-mistralocr.sh  Raw Bash/curl request with an embedded sample PDF
 requirements.txt    Python dependencies
-PDF/                Example OCR inputs and generated results
+PDF/                Example PDFs and generated OCR results
 ```
 
 ## Troubleshooting
